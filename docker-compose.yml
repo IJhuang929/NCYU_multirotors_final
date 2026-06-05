@@ -1,0 +1,47 @@
+services:
+  drone-demo:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: drone-demo:latest
+    container_name: drone-demo
+
+    # ── NVIDIA GPU ────────────────────────────────────────────
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu, display, graphics, utility]
+
+    # ── 網路 ─────────────────────────────────────────────────
+    ports:
+      - "5900:5900"   # VNC
+      - "6080:6080"   # noVNC (瀏覽器)
+
+    # ── 環境變數 ──────────────────────────────────────────────
+    environment:
+      - DISPLAY=:1
+      - VNC_PW=dronedemo
+      - VNC_RESOLUTION=1600x900
+      - VNC_PORT=5901
+      - NOVNC_PORT=6080
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=all
+      # Gazebo 用 GPU 渲染
+      - __NV_PRIME_RENDER_OFFLOAD=1
+      - __GLX_VENDOR_LIBRARY_NAME=nvidia
+
+    # ── 掛載（開發時同步程式碼用）────────────────────────────
+    volumes:
+      - ./ws:/root/ws          # 你的自訂 ROS 2 packages 放這裡
+      - ./entrypoint.sh:/entrypoint.sh  # 讓 entrypoint 修改即時生效
+
+    # ── 其他 ─────────────────────────────────────────────────
+    stdin_open: true
+    tty: true
+    privileged: false
+    network_mode: host         # 讓容器內 ROS 2 topic 和主機互通
+
+    restart: unless-stopped

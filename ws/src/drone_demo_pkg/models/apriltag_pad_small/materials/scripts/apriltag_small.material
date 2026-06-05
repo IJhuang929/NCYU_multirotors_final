@@ -1,0 +1,14 @@
+material AprilTagPadSmall
+{
+    technique
+    {
+        pass
+        {
+            texture_unit
+            {
+                texture apriltag_36h11_id1.png
+                filtering none
+            }
+        }
+    }
+}

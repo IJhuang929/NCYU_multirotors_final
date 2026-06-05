@@ -1,0 +1,15 @@
+# ROS 2 build artifacts
+ws/build/
+ws/install/
+ws/log/
+
+# Python cache
+**/__pycache__/
+*.pyc
+
+# ROS bag 
+*.db3
+*.mcap
+
+# Gazebo cache
+~/.gazebo/

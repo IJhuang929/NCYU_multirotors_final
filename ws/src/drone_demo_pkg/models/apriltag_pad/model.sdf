@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <model name="apriltag_pad">
+    <static>true</static>
+    <link name="link">
+      <collision name="collision">
+        <geometry>
+          <box><size>1.0 1.0 0.02</size></box>
+        </geometry>
+      </collision>
+      <visual name="visual">
+        <geometry>
+          <box><size>1.0 1.0 0.02</size></box>
+        </geometry>
+        <material>
+          <script>
+            <uri>file:///root/ws/install/drone_demo_pkg/share/drone_demo_pkg/models/apriltag_pad/materials/scripts/apriltag.material</uri>
+            <uri>file:///root/ws/install/drone_demo_pkg/share/drone_demo_pkg/models/apriltag_pad/materials/textures/</uri>
+            <name>AprilTagPad</name>
+          </script>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>
